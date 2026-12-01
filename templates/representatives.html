@@ -1,0 +1,253 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>PharmaLead AI - Representatives</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background: #f1f5fb;
+        color: #26364a;
+    }
+
+    nav {
+        background: #174a7e;
+        padding: 20px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav h2 {
+        color: white;
+    }
+
+    nav a {
+        color: white;
+        text-decoration: none;
+        margin: 0 8px;
+        font-size: 14px;
+    }
+
+    nav a:hover {
+        text-decoration: underline;
+    }
+
+    .container {
+        max-width: 1100px;
+        margin: 35px auto;
+        padding: 0 20px;
+    }
+
+    h1 {
+        color: #174a7e;
+        margin-bottom: 10px;
+    }
+
+    .subtitle {
+        color: #68778b;
+        margin-bottom: 25px;
+    }
+
+    .card {
+        background: white;
+        padding: 25px;
+        margin-bottom: 25px;
+        border-radius: 12px;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+    }
+
+    .card h3 {
+        color: #174a7e;
+        margin-bottom: 20px;
+    }
+
+    label {
+        display: block;
+        margin-top: 12px;
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    input {
+        width: 100%;
+        padding: 12px;
+        margin-top: 8px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 14px;
+    }
+
+    input:focus {
+        outline: none;
+        border-color: #1769aa;
+    }
+
+    button {
+        background: #1769aa;
+        color: white;
+        border: none;
+        padding: 13px 22px;
+        border-radius: 6px;
+        cursor: pointer;
+        margin-top: 20px;
+        font-size: 14px;
+    }
+
+    button:hover {
+        background: #104d80;
+    }
+
+    .table-container {
+        overflow-x: auto;
+    }
+
+    table {
+        width: 100%;
+        min-width: 600px;
+        border-collapse: collapse;
+        background: white;
+    }
+
+    th, td {
+        padding: 14px;
+        border-bottom: 1px solid #e5eaf0;
+        text-align: left;
+        font-size: 14px;
+    }
+
+    th {
+        background: #174a7e;
+        color: white;
+    }
+
+    tr:hover {
+        background: #f1f5fb;
+    }
+
+    footer {
+        text-align: center;
+        padding: 25px;
+        color: #718096;
+        margin-top: 25px;
+    }
+
+    @media (max-width: 600px) {
+        nav {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        nav a {
+            display: inline-block;
+            margin: 8px 5px 0 0;
+        }
+    }
+</style>
+
+</head><body><nav>
+    <h2>PharmaLead AI</h2>
+
+    <div>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/">Add Lead</a>
+        <a href="/leads">View Leads</a>
+        <a href="/representatives">Representatives</a>
+        <a href="/assign">Assign Leads</a>
+        <a href="/assignments">Assignments</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <h1>Sales Representatives</h1>
+
+    <p class="subtitle">
+        Register and manage your pharmaceutical sales representatives.
+    </p>
+
+    <div class="card">
+
+        <h3>Add New Representative</h3>
+
+        <form action="/add_representative" method="POST">
+
+            <label>Name</label>
+            <input type="text" name="name" placeholder="Enter representative name" required>
+
+            <label>Email</label>
+            <input type="email" name="email" placeholder="Enter email address" required>
+
+            <label>Location</label>
+            <input type="text" name="location" placeholder="Enter location" required>
+
+            <label>Specialization</label>
+            <input type="text" name="specialization" placeholder="Enter specialization" required>
+
+            <button type="submit">Add Representative</button>
+
+        </form>
+
+    </div>
+
+    <div class="card">
+
+        <h3>Registered Representatives</h3>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Location</th>
+                        <th>Specialization</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for representative in representatives %}
+
+                    <tr>
+                        <td>{{ representative.id }}</td>
+                        <td>{{ representative.name }}</td>
+                        <td>{{ representative.email }}</td>
+                        <td>{{ representative.location or representative.region or '-' }}</td>
+                        <td>{{ representative.specialization or '-' }}</td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="5">No representatives registered yet.</td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    PharmaLead AI | Intelligent Pharmaceutical Lead Management
+</footer>
+
+</body>
+</html>

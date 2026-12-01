@@ -1,0 +1,201 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>PharmaLead AI - Assign Leads</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background: #f1f5fb;
+        color: #26364a;
+    }
+
+    nav {
+        background: #174a7e;
+        padding: 20px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav h2 {
+        color: white;
+    }
+
+    nav a {
+        color: white;
+        text-decoration: none;
+        margin: 0 8px;
+        font-size: 14px;
+    }
+
+    nav a:hover {
+        text-decoration: underline;
+    }
+
+    .container {
+        max-width: 650px;
+        margin: 50px auto;
+        padding: 30px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+    }
+
+    h1 {
+        color: #174a7e;
+        font-size: 26px;
+        margin-bottom: 10px;
+    }
+
+    .subtitle {
+        color: #68778b;
+        margin-bottom: 25px;
+        line-height: 1.5;
+    }
+
+    label {
+        display: block;
+        margin-top: 22px;
+        margin-bottom: 8px;
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    select {
+        width: 100%;
+        padding: 13px;
+        border: 1px solid #ccd5e0;
+        border-radius: 6px;
+        background: white;
+        font-size: 14px;
+    }
+
+    select:focus {
+        outline: none;
+        border-color: #1769aa;
+    }
+
+    button {
+        width: 100%;
+        margin-top: 28px;
+        padding: 14px;
+        background: #1769aa;
+        color: white;
+        border: none;
+        border-radius: 7px;
+        font-size: 15px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #104d80;
+    }
+
+    .info {
+        margin-top: 20px;
+        padding: 15px;
+        background: #eaf3fc;
+        border-radius: 7px;
+        color: #174a7e;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    footer {
+        text-align: center;
+        padding: 25px;
+        color: #718096;
+        margin-top: 30px;
+    }
+
+    @media (max-width: 600px) {
+        nav {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        nav a {
+            display: inline-block;
+            margin: 8px 5px 0 0;
+        }
+
+        .container {
+            margin: 25px 15px;
+            padding: 22px;
+        }
+    }
+</style>
+
+</head><body><nav>
+    <h2>PharmaLead AI</h2>
+
+    <div>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/">Add Lead</a>
+        <a href="/leads">View Leads</a>
+        <a href="/representatives">Representatives</a>
+        <a href="/assign">Assign Leads</a>
+        <a href="/assignments">Assignments</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <h1>Assign Lead</h1>
+
+    <p class="subtitle">
+        Allocate pharmaceutical sales leads to the appropriate sales representatives.
+    </p>
+
+    <form action="/assign_lead" method="POST">
+
+        <label>Select Lead:</label>
+
+        <select name="lead_id" required>
+            <option value="">Choose a Lead</option>
+
+            {% for lead in leads %}
+            <option value="{{ lead.id }}">
+                {{ lead.organization }} (ID: {{ lead.id }})
+            </option>
+            {% endfor %}
+
+        </select>
+
+        <label>Select Sales Representative:</label>
+
+        <select name="representative_id" required>
+            <option value="">Choose a Representative</option>
+
+            {% for representative in representatives %}
+            <option value="{{ representative.id }}">
+                {{ representative.name }} (ID: {{ representative.id }})
+            </option>
+            {% endfor %}
+
+        </select>
+
+        <button type="submit">Assign Lead</button>
+
+    </form>
+
+    <div class="info">
+        Select a lead and a sales representative to create a new assignment.
+    </div>
+
+</div>
+
+<footer>
+    PharmaLead AI | Intelligent Pharmaceutical Lead Management
+</footer>
+
+</body>
+</html>

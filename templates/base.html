@@ -1,0 +1,191 @@
+<!DOCTYPE html><html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>PharmaLead AI - Registered Leads</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background: #f1f5fb;
+        color: #26364a;
+    }
+
+    nav {
+        background: #174a7e;
+        padding: 20px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav h2 {
+        color: white;
+    }
+
+    nav a {
+        color: white;
+        text-decoration: none;
+        margin: 0 8px;
+        font-size: 14px;
+    }
+
+    nav a:hover {
+        text-decoration: underline;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 35px auto;
+        padding: 0 20px;
+    }
+
+    h1 {
+        color: #174a7e;
+        margin-bottom: 10px;
+    }
+
+    .subtitle {
+        color: #68778b;
+        margin-bottom: 25px;
+    }
+
+    .table-container {
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        overflow-x: auto;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 1100px;
+    }
+
+    th {
+        background: #174a7e;
+        color: white;
+        padding: 14px;
+        text-align: left;
+        font-size: 14px;
+    }
+
+    td {
+        padding: 13px;
+        border-bottom: 1px solid #e5eaf0;
+        font-size: 14px;
+    }
+
+    tr:hover {
+        background: #f1f5fb;
+    }
+
+    .empty-message {
+        text-align: center;
+        padding: 25px;
+        color: #68778b;
+    }
+
+    footer {
+        text-align: center;
+        padding: 25px;
+        color: #718096;
+        margin-top: 30px;
+    }
+
+    @media (max-width: 600px) {
+        nav {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        nav a {
+            display: inline-block;
+            margin: 8px 5px 0 0;
+        }
+    }
+</style>
+
+</head><body><nav>
+    <h2>PharmaLead AI</h2>
+
+    <div>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/">Add Lead</a>
+        <a href="/leads">View Leads</a>
+        <a href="/representatives">Representatives</a>
+        <a href="/assign">Assign Leads</a>
+        <a href="/assignments">Assignments</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <h1>Registered Leads</h1>
+
+    <p class="subtitle">
+        View and monitor all registered pharmaceutical sales leads.
+    </p>
+
+    <div class="table-container">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Organization</th>
+                    <th>Organization Type</th>
+                    <th>Location</th>
+                    <th>Product Interest</th>
+                    <th>Contact Person</th>
+                    <th>Email</th>
+                    <th>Purchase Intent</th>
+                    <th>Score</th>
+                    <th>Priority</th>
+                    <th>Conversion Prediction</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for lead in leads %}
+                <tr>
+                    <td>{{ lead.id }}</td>
+                    <td>{{ lead.organization }}</td>
+                    <td>{{ lead.organization_type }}</td>
+                    <td>{{ lead.location }}</td>
+                    <td>{{ lead.product_interest }}</td>
+                    <td>{{ lead.contact_person }}</td>
+                    <td>{{ lead.email }}</td>
+                    <td>{{ lead.purchase_intent }}</td>
+                    <td>{{ lead.score }}</td>
+                    <td>{{ lead.priority }}</td>
+                    <td>{{ lead.conversion_prediction }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="11" class="empty-message">
+                        No leads registered yet.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+</div>
+
+<footer>
+    PharmaLead AI | Intelligent Pharmaceutical Lead Management
+</footer>
+
+</body>
+</html>

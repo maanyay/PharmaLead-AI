@@ -1,0 +1,196 @@
+<!DOCTYPE html><html lang="en">  <head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>PharmaLead AI - Dashboard</title>  <style>  
+    * {  
+        margin: 0;  
+        padding: 0;  
+        box-sizing: border-box;  
+    }  
+  
+    body {  
+        font-family: Arial, sans-serif;  
+        background: #f1f5fb;  
+        color: #26364a;  
+    }  
+  
+    header {  
+        background: #174a7e;  
+        color: white;  
+        padding: 25px 40px;  
+    }  
+  
+    header h1 {  
+        font-size: 28px;  
+        margin-bottom: 8px;  
+    }  
+  
+    header p {  
+        color: #dceaff;  
+        font-size: 14px;  
+    }  
+  
+    .container {  
+        max-width: 1200px;  
+        margin: 35px auto;  
+        padding: 0 25px;  
+    }  
+  
+    .dashboard-overview {  
+        margin-bottom: 30px;  
+    }  
+  
+    .dashboard-overview h2 {  
+        color: #174a7e;  
+        font-size: 25px;  
+        margin-bottom: 10px;  
+    }  
+  
+    .dashboard-overview p {  
+        color: #68778b;  
+        font-size: 15px;  
+    }  
+  
+    .cards {  
+        display: grid;  
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));  
+        gap: 22px;  
+    }  
+  
+    .card {  
+        background: white;  
+        padding: 25px;  
+        border-radius: 12px;  
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);  
+        border-left: 5px solid #1769aa;  
+        transition: transform 0.3s;  
+    }  
+  
+    .card:hover {  
+        transform: translateY(-5px);  
+    }  
+  
+    .card h3 {  
+        color: #68778b;  
+        font-size: 15px;  
+        margin-bottom: 18px;  
+    }  
+  
+    .card h2 {  
+        color: #174a7e;  
+        font-size: 34px;  
+    }  
+  
+    .quick-actions {  
+        background: white;  
+        margin-top: 35px;  
+        padding: 28px;  
+        border-radius: 12px;  
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);  
+    }  
+  
+    .quick-actions h2 {  
+        color: #174a7e;  
+        margin-bottom: 22px;  
+    }  
+  
+    .buttons {  
+        display: flex;  
+        flex-wrap: wrap;  
+        gap: 15px;  
+    }  
+  
+    .buttons a {  
+        background: #1769aa;  
+        color: white;  
+        padding: 13px 20px;  
+        border-radius: 7px;  
+        text-decoration: none;  
+        font-size: 14px;  
+        transition: 0.3s;  
+    }  
+  
+    .buttons a:hover {  
+        background: #104d80;  
+    }  
+  
+    footer {  
+        text-align: center;  
+        padding: 25px;  
+        margin-top: 30px;  
+        color: #718096;  
+        font-size: 13px;  
+    }  
+  
+    @media (max-width: 600px) {  
+        header {  
+            padding: 20px;  
+        }  
+  
+        .container {  
+            padding: 0 15px;  
+        }  
+  
+        .cards {  
+            grid-template-columns: 1fr;  
+        }  
+    }  
+</style>  </head><body><header>  
+    <h1>PharmaLead AI</h1>  
+    <p>AI-Powered Lead Qualification and Intelligent Assignment</p>  
+</header>  <div class="container">  <section class="dashboard-overview">  
+    <h2>Dashboard Overview</h2>  
+    <p>Monitor your pharmaceutical sales leads, priorities and assignments.</p>  
+</section>  
+
+<section class="cards">  
+
+    <div class="card">  
+        <h3>Total Leads</h3>  
+        <h2>{{ total }}</h2>  
+    </div>  
+
+    <div class="card">  
+        <h3>High Priority Leads</h3>  
+        <h2>{{ high }}</h2>  
+    </div>  
+
+    <div class="card">  
+        <h3>Medium Priority Leads</h3>  
+        <h2>{{ medium }}</h2>  
+    </div>  
+
+    <div class="card">  
+        <h3>Low Priority Leads</h3>  
+        <h2>{{ low }}</h2>  
+    </div>  
+
+    <div class="card">  
+        <h3>Assigned Leads</h3>  
+        <h2>{{ assigned }}</h2>  
+    </div>  
+
+    <div class="card">  
+        <h3>Pending Leads</h3>  
+        <h2>{{ pending }}</h2>  
+    </div>  
+
+</section>  
+
+<section class="quick-actions">  
+
+    <h2>Quick Actions</h2>  
+
+    <div class="buttons">  
+        <a href="/">Register New Lead</a>  
+        <a href="/leads">View All Leads</a>  
+        <a href="/representatives">Sales Representatives</a>  
+        <a href="/assign">Assign Leads</a>  
+        <a href="/assignments">View Assignments</a>  
+    </div>  
+
+</section>
+
+</div>  <footer>  
+    PharmaLead AI | Intelligent Pharmaceutical Lead Management  
+</footer>  </body>  
+</html>
